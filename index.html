@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-CHARMS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins;
+color:white;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+/* NAV */
+.nav{
+position:fixed;
+top:0;
+width:100%;
+background:#000000aa;
+padding:10px;
+text-align:center;
+z-index:10;
+}
+.nav a{color:white;margin:0 10px;text-decoration:none;font-weight:bold;}
+
+/* HERO */
+.parallax{
+background:url('https://images.unsplash.com/photo-1519681393784-d120267933ba') center/cover fixed;
+min-height:300px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* GLOW */
+.glow{
+text-shadow:0 0 10px #ffd54f,0 0 20px #ff9800;
+}
+
+/* SECTION */
+.section{
+padding:80px 20px;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+}
+
+/* BUTTON */
+button{
+padding:10px 15px;
+border:none;
+border-radius:10px;
+background:#ffb300;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 0 10px #ffb300;
+}
+
+/* SCORE */
+.score{
+position:fixed;
+top:60px;
+right:10px;
+background:#000000aa;
+padding:10px;
+border-radius:10px;
+}
+
+/* MUSIC */
+.music{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:12px;
+border-radius:50%;
+background:#3e2723;
+color:white;
+border:none;
+}
+
+/* TEBAK STYLE */
+.tebak-kata{
+font-size:40px;
+font-weight:800;
+letter-spacing:8px;
+margin:20px 0;
+color:#ffd54f;
+text-shadow:0 0 10px #ff9800,0 0 20px #ffb300;
+}
+.hint{opacity:0.8;}
+
+/* CONFETTI */
+.confetti{
+position:fixed;
+width:8px;
+height:8px;
+top:0;
+animation:fall 1.5s linear forwards;
+}
+@keyframes fall{to{transform:translateY(100vh);opacity:0;}}
+
+input{
+padding:10px;
+border-radius:8px;
+width:70%;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="nav">
+<a href="#menara">Menara</a>
+<a href="#jenang">Jenang</a>
+<a href="#handmade">Handmade</a>
+<a href="#game">Game</a>
+</div>
+
+<div class="score">Score: <span id="score">0</span></div>
+
+<div class="parallax">
+<h1 class="glow">K-CHARMS ✨</h1>
+</div>
+
+<!-- MAKNA -->
+<div id="menara" class="section">
+<h2 class="glow">Makna Menara Kudus 🕌</h2>
+<p>Menara Kudus merupakan simbol perpaduan budaya Islam dan Hindu yang hidup berdampingan secara harmonis. Keberadaan menara ini menunjukkan bahwa perbedaan bukanlah penghalang, melainkan kekuatan untuk menciptakan keseimbangan dalam kehidupan.</p>
+<p>Arsitekturnya yang unik mengajarkan nilai toleransi, saling menghargai, serta pentingnya menjaga kedamaian dalam masyarakat. Menara ini juga berkaitan dengan Sunan Kudus yang menyebarkan ajaran dengan cara yang bijaksana dan penuh kelembutan.</p>
+</div>
+
+<div id="jenang" class="section">
+<h2 class="glow">Makna Jenang Kudus 🍬</h2>
+<p>Jenang Kudus melambangkan kehidupan yang manis, penuh harapan, dan keberkahan. Rasa manisnya mencerminkan keinginan manusia untuk hidup bahagia dan damai.</p>
+<p>Teksturnya yang lembut menggambarkan sikap rendah hati dan empati. Prosesnya mengajarkan kesabaran dan kerja keras.</p>
+</div>
+
+<div id="handmade" class="section">
+<h2 class="glow">Makna Handmade Jenangku 🧵</h2>
+<p>Handmade mencerminkan ketelatenan dan dedikasi. Dari jenang dan menara, kita belajar tentang proses, toleransi, dan keharmonisan dalam kehidupan.</p>
+</div>
+
+<!-- GAME -->
+<div id="game" class="section" style="text-align:center;">
+<h2 class="glow">🎮 Game</h2>
+
+<button onclick="startQuiz()">Quiz</button>
+<button onclick="startTebak()">Tebak</button>
+<button onclick="startPuzzle()">Puzzle</button>
+
+<div id="gameBox"></div>
+</div>
+
+<!-- AUDIO -->
+<audio id="true" src="benar.mp3"></audio>
+<audio id="false" src="salah.mp3"></audio>
+<audio id="win" src="win.mp3"></audio>
+<audio id="music" loop src="musik.mp3"></audio>
+
+<button class="music" onclick="toggleMusic()">🎵</button>
+
+<script>
+let score=0,i=0,mode="";
+
+/* SCORE */
+function add(){
+score+=10;
+scoreEl.innerText=score;
+play("true"); confetti();
+}
+let scoreEl=document.getElementById("score");
+
+/* SOUND */
+function play(id){
+let a=document.getElementById(id);
+a.currentTime=0;a.play();
+}
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<20;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1500);
+}
+}
+
+/* MUSIC */
+let m=document.getElementById("music");
+function toggleMusic(){m.paused?m.play():m.pause();}
+document.addEventListener("click",()=>m.play(),{once:true});
+
+/* DATA */
+let quiz=[["Apa bahan utama jenang?","tepung"],["Asal jenang?","kudus"],["Rasa?","manis"],["Tekstur?","lembut"],["Simbol menara?","toleransi"],["Tokoh?","sunan"],["Budaya?","tradisi"],["Doa?","berkah"],["Warisan?","budaya"],["Bangunan?","menara"]];
+let tebak=["jenang","menara","kudus","manis","lembut","tradisi","budaya","sunan","berkah","sejarah"];
+let puzzle=["jenang","menara","kudus","budaya","tradisi","sejarah","manis","lembut","sunan","berkah"];
+
+function acak(k){return k.split('').sort(()=>Math.random()-0.5).join('');}
+
+/* START */
+function startQuiz(){mode="quiz";i=0;next();}
+function startTebak(){mode="tebak";i=0;next();}
+function startPuzzle(){mode="puzzle";i=0;next();}
+
+/* NEXT */
+function next(){
+
+if(mode=="quiz"){
+gameBox.innerHTML=`
+<p>${quiz[i][0]}</p>
+<input id="jawab"><br>
+<button onclick="cekQuiz()">Jawab</button>`;
+}
+
+if(mode=="tebak"){
+gameBox.innerHTML=`
+<p class="hint">Tebak kata dari huruf acak:</p>
+<div class="tebak-kata">${acak(tebak[i])}</div>
+<input id="jawab" placeholder="Jawaban">
+<br>
+<button onclick="cekTebak()">Jawab</button>`;
+}
+
+if(mode=="puzzle"){
+let huruf=acak(puzzle[i]).split('');
+gameBox.innerHTML=`
+<p>Susun huruf:</p>
+${huruf.map(h=>`<button onclick="pilih('${h}')">${h}</button>`).join('')}
+<p id="hasil"></p>
+<button onclick="cekPuzzle()">Cek</button>`;
+window.jawaban="";
+}
+}
+
+/* PUZZLE */
+function pilih(h){
+window.jawaban+=h;
+hasil.innerText=window.jawaban;
+}
+
+/* CEK */
+function cekQuiz(){
+let j=jawab.value.toLowerCase();
+if(j.includes(quiz[i][1])) add(); else play("false");
+i++; lanjut();
+}
+function cekTebak(){
+let j=jawab.value.toLowerCase();
+if(j==tebak[i]) add(); else play("false");
+i++; lanjut();
+}
+function cekPuzzle(){
+if(window.jawaban==puzzle[i]) add(); else play("false");
+i++; lanjut();
+}
+
+function lanjut(){
+if(i<10) next();
+else play("win");
+}
+</script>
+
+</body>
+</html>
